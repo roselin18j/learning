@@ -7,8 +7,9 @@ import Services from "../pages/admin/Home/Services/Services";
 import Service from "../pages/admin/Services/Services";
 import Gallery from "../pages/admin/Gallery/Gallery";
 import WhyChoose from "../pages/admin/Home/Whychoose/Whychoose";
-import Events from "../pages/admin/Events/Events";
+import Events from "../pages/admin/Home/Events/Events";
 import EventForm from "../pages/admin/Events/EventForm";
+
 
 export default function AdminRoutes() {
     return (
@@ -23,7 +24,7 @@ export default function AdminRoutes() {
                 <Route path="services" element={<Services />} />
                 <Route
                     path="events"
-                    element={<EventForm />}
+                    element={<Events />}
                 />
                 <Route
                     path="whychooseus"

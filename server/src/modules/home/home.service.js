@@ -250,11 +250,12 @@ async updateServiceSection(data) {
   /**
    * Events heading section
    */
-
 async getEventsSection() {
   const home = await this.findHome();
 
-  return home.events;
+  console.log("Events Section:", home.eventsSection);
+
+  return home.eventsSection;
 }
 
   /**
@@ -264,17 +265,17 @@ async updateEventsSection(data) {
   const home = await this.findHome();
 
   const updatedEvents = {
-    badge: data.badge ?? home.events?.badge,
-    title: data.title ?? home.events?.title,
-    description: data.description ?? home.events?.description,
-    isActive: data.isActive ?? home.events?.isActive ?? true,
-  };
+    badge: data.badge ?? home.eventsSection?.badge,
+    title: data.title ?? home.eventsSection?.title,
+    description: data.description ?? home.eventsSection?.description,
+    isActive: data.isActive ?? home.eventsSection?.isActive ?? true,
+};
 
   await Home.updateOne(
     { _id: home._id },
     {
       $set: {
-        events: updatedEvents,
+        eventsSection: updatedEvents,
       },
     },
     { runValidators: true }

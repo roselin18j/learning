@@ -241,8 +241,9 @@ const eventsSectionSchema = new Schema(
   {
     badge: {
       type: String,
-      default: "Our Service",
+      default: "Our Events",
       trim: true,
+      required: true,
     },
 
     title: {

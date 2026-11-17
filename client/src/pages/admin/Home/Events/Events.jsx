@@ -1,63 +1,73 @@
-import { useEffect, useState } from "react";
+
+import { useCallback, useEffect, useState } from "react";
+
 import PageHeader from "../../Components/PageHeader/PageHeader";
 import EventsForm from "./EventsForm";
 
 import {
-  getHomeEventsSection,
-  updateHomeEventsSection,
+    getHomeEventsSection,
+    updateHomeEventsSection,
 } from "../../../../services/home.service";
-import { updateEvents} from "../../../../services/services.service";
 
-const Services = () => {
-  const [service, setService] = useState(null);
-  const [loading, setLoading] = useState(true);
+const Events = () => {
+    const [events, setEvents] = useState(null);
+    const [loading, setLoading] = useState(true);
+
+    // Fetch Events Section
+    const loadEvents = useCallback(async () => {
+        try {
+            setLoading(true);
+
+            const response = await getHomeEventsSection();
+
+            setEvents(response.data.data);
+        } catch (error) {
+            console.error("Failed to load events:", error);
+        } finally {
+            setLoading(false);
+        }
+    }, []);
+
+    // Update Events Section
     const updateEvent = async (data) => {
-        await updateHomeEventsSection(data);
+        try {
+            const response = await updateHomeEventsSection(data);
+
+            return response.data.data;
+        } catch (error) {
+            console.error("Failed to update events:", error);
+            throw error;
+        }
     };
 
-  const loadService = async () => {
-    try {
-      setLoading(true);
+    useEffect(() => {
+        loadEvents();
+    }, [loadEvents]);
 
-      const response = await getHomeEventsSection();
-
-      setService(response.data.data);
-    } catch (err) {
-      console.error(err);
-    } finally {
-      setLoading(false);
+    if (loading) {
+        return (
+            <div className="p-8">
+                Loading...
+            </div>
+        );
     }
-  };
 
-  useEffect(() => {
-    loadService();
-  }, []);
-
-  if (loading) {
     return (
-      <div className="p-8">
-        Loading...
-      </div>
+        <div className="space-y-6">
+
+            <PageHeader
+                title="Events Section"
+                subtitle="Manage homepage events section."
+            />
+
+            <EventsForm
+                events={events}
+                updateEvents={updateEvent}
+                reload={loadEvents}
+            />
+
+        </div>
     );
-  }
-
-return (
-  <div className="space-y-6">
-
-    <PageHeader
-      title="Events Section"
-      subtitle="Manage homepage services section."
-    />
-
-    <ServicesForm
-  service={service}
-  updateHomeServicesSection={updateHomeServicesSection}
-      updateService={updateService}
-  reload={loadService}
-/>
-
-  </div>
-);
 };
 
-export default Services;
+export default Events;
