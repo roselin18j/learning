@@ -9,6 +9,7 @@ import Gallery from "../pages/admin/Gallery/Gallery";
 import WhyChoose from "../pages/admin/Home/Whychoose/Whychoose";
 import Events from "../pages/admin/Home/Events/Events";
 import EventForm from "../pages/admin/Events/EventForm";
+import Contact from "../pages/admin/Contact/Contact";
 
 
 export default function AdminRoutes() {
@@ -43,6 +44,9 @@ export default function AdminRoutes() {
                 path="events"
                 element={<Events />}
             />
+
+            <Route path="contact"
+            element={<Contact />} />
         </>
     );
 }
