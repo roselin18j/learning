@@ -446,27 +446,6 @@ const transparencySchema = new Schema(
 
 /* ---------------- Donation CTA ---------------- */
 
-const donationSchema = new Schema(
-  {
-    title: String,
-
-    subtitle: String,
-
-    description: String,
-
-    buttonText: String,
-
-    buttonLink: String,
-
-    backgroundImage: String,
-
-    isActive: {
-      type: Boolean,
-      default: true,
-    },
-  },
-  { _id: false }
-);
 
 /* ---------------- SEO ---------------- */
 
