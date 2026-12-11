@@ -137,42 +137,7 @@ const transparency = [
 
 </div>
 
-<div className="mt-24 rounded-[36px] bg-darkmaroon p-12 lg:flex lg:items-center lg:justify-between">
 
-    <div>
-
-        <p className="text-ivory text-sm uppercase tracking-[4px]">
-
-            WE BELIEVE
-
-        </p>
-
-        <h3 className="mt-4 font-heading text-4xl font-bold text-white">
-
-            Trust Is Earned, Not Claimed.
-
-        </h3>
-
-        <p className="mt-5 max-w-xl leading-8 text-white/80">
-
-            Every donation, every expense and every project is documented.
-            Transparency isn't a promise—it's our responsibility.
-
-        </p>
-
-    </div>
-
-    <Link
-        to="/transparency"
-        className="group mt-8 inline-flex items-center rounded-xl bg-ivory px-8 py-4 font-semibold text-blacktransition hover:bg-white lg:mt-0"
-    >
-        View Full Reports
-
-        <FaArrowRight className="ml-3 transition duration-300 group-hover:translate-x-2" />
-
-    </Link>
-
-</div>
 
             </div>
 

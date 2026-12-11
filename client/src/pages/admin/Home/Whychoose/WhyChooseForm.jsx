@@ -12,7 +12,6 @@ const initialState = {
     },
     button: {
         text: "",
-        link: "",
     },
     features: [
         {
@@ -44,10 +43,7 @@ export default function WhyChooseForm({ whyChoose, updateWhyChoose, reload }) {
                     number: whyChoose.stats?.number || "",
                     title: whyChoose.stats?.title || "",
                 },
-                button: {
-                    text: whyChoose.button?.text || "",
-                    link: whyChoose.button?.link || "",
-                },
+                button: whyChoose.button || "",
                 features:
                     whyChoose.features?.length
                         ? whyChoose.features
@@ -95,7 +91,10 @@ export default function WhyChooseForm({ whyChoose, updateWhyChoose, reload }) {
 
         setFormData((prev) => ({
             ...prev,
-            button: { ...prev.button, [name]: value },
+            button: {
+                ...prev.button,
+                [name]: value,
+            },
         }));
     };
 
@@ -109,10 +108,10 @@ export default function WhyChooseForm({ whyChoose, updateWhyChoose, reload }) {
 
     const addFeature = () => {
 
-        if (formData.features.length >= 8) {
-            toast.warning("Maximum 8 features allowed.");
-            return;
-        }
+        if (formData.features.length >= 4) {
+    toast.warning("Maximum 4 features allowed.");
+    return;
+}
 
         setFormData((prev) => ({
 
@@ -132,38 +131,23 @@ export default function WhyChooseForm({ whyChoose, updateWhyChoose, reload }) {
 
     };
 
-    const updateFeature = (index, value) => {
+const updateFeature = (index, value) => {
+    setFormData((prev) => ({
+        ...prev,
+        features: prev.features.map((item, i) =>
+            i === index
+                ? { ...item, title: value }
+                : item
+        ),
+    }));
+};
 
-        const features = [...formData.features];
-
-        features[index].title = value;
-
-        setFormData({
-
-            ...formData,
-
-            features,
-
-        });
-
-    };
-
-    const removeFeature = (index) => {
-
-        const features =
-            [...formData.features];
-
-        features.splice(index, 1);
-
-        setFormData({
-
-            ...formData,
-
-            features,
-
-        });
-
-    };
+const removeFeature = (index) => {
+    setFormData((prev) => ({
+        ...prev,
+        features: prev.features.filter((_, i) => i !== index),
+    }));
+};
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -177,7 +161,10 @@ export default function WhyChooseForm({ whyChoose, updateWhyChoose, reload }) {
             submitData.append("title", formData.title);
             submitData.append("description", formData.description);
             submitData.append("stats", JSON.stringify(formData.stats));
-            submitData.append("button", JSON.stringify(formData.button));
+            submitData.append(
+    "button",
+    JSON.stringify(formData.button)
+);
             submitData.append(
                 "features",
                 JSON.stringify(
@@ -302,67 +289,72 @@ export default function WhyChooseForm({ whyChoose, updateWhyChoose, reload }) {
                 </div>
 
 
+<div>
+    <label className={labelClass}>Button Name</label>
 
+    <input
+        type="text"
+        name="button"
+        value={formData.button}
+        onChange={handleChange}
+        className={inputClass}
+        placeholder="Learn More"
+    />
+</div>
                 {/* Features */}
+<div>
+    <div className="mb-3 flex items-center justify-between">
+        <label className="text-xs font-bold text-slate-900">
+            Features ({formData.features.length}/4)
+        </label>
 
-                <div>
+        <button
+            type="button"
+            onClick={addFeature}
+            disabled={formData.features.length >= 4}
+            className={`rounded-lg px-4 py-2 text-xs font-semibold text-white ${
+                formData.features.length >= 4
+                    ? "cursor-not-allowed bg-slate-400"
+                    : "bg-[#6B1246] hover:bg-[#5a0f3b]"
+            }`}
+        >
+            + Add Feature
+        </button>
+    </div>
 
-                    <div className="mb-3 flex items-center justify-between">
+    <div className="space-y-3">
+        {formData.features.map((feature, index) => (
+            <div
+                key={index}
+                className="flex items-center gap-3"
+            >
+                <input
+                    type="text"
+                    value={feature.title}
+                    placeholder={`Feature ${index + 1}`}
+                    onChange={(e) =>
+                        updateFeature(index, e.target.value)
+                    }
+                    className={`flex-1 ${inputClass}`}
+                />
 
-                        <label className="text-xs font-bold text-slate-900">
-                            Features (Maximum 8)
-                        </label>
+                <button
+                    type="button"
+                    onClick={() => removeFeature(index)}
+                    className="rounded-lg bg-red-500 px-4 py-3 text-white"
+                >
+                    Delete
+                </button>
+            </div>
+        ))}
+    </div>
 
-                        <button
-                            type="button"
-                            onClick={addFeature}
-                            disabled={formData.features.length >= 8}
-                            className="rounded-lg bg-brand px-4 py-2 text-xs font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50"
-                        >
-                            + Add Feature
-                        </button>
-
-                    </div>
-
-                    <div className="space-y-3">
-
-                        {formData.features.map((feature, index) => (
-
-                            <div
-                                key={index}
-                                className="flex items-center gap-3"
-                            >
-
-                                <input
-                                    type="text"
-                                    placeholder={`Feature ${index + 1}`}
-                                    value={feature.title}
-                                    onChange={(e) =>
-                                        updateFeature(
-                                            index,
-                                            e.target.value
-                                        )
-                                    }
-                                    className={`flex-1 ${inputClass}`}
-                                />
-
-                                <button
-                                    type="button"
-                                    onClick={() =>
-                                        removeFeature(index)
-                                    }
-                                    className="rounded-lg bg-red-500 px-4 py-3 text-white"
-                                >
-                                    Delete
-                                </button>
-
-                            </div>
-
-                        ))}
-
-                    </div>
-
-                </div>
+    {formData.features.length >= 4 && (
+        <p className="mt-2 text-xs text-red-500">
+            Maximum 4 features allowed.
+        </p>
+    )}
+</div>
 
                 {/* Active */}
                 <label

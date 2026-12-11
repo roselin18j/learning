@@ -11,6 +11,7 @@ import {
   Users,
   ShieldCheck,
   Settings,
+  LayoutTemplate,
 } from "lucide-react";
 
 const sidebarData = [
@@ -108,6 +109,12 @@ const sidebarData = [
     title: "Contact",
     icon: Phone,
     path: "/admin/contact",
+  },
+
+  {
+    title: "Shared Sections",
+    icon: LayoutTemplate,
+    path: "/admin/shared-sections",
   },
 
   {

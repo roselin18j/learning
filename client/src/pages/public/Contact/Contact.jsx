@@ -14,15 +14,7 @@ export default function Contact() {
             />
             <ContactInformation/>
             <ContactForm/>
-            <DonationCTA
-                badge="GET IN TOUCH"
-                title="We're Here To Help You"
-                description="Have questions, need assistance, or want to partner with us? Our team is always ready to hear from you and provide the support you need."
-                primaryText="Contact Us"
-                secondaryText="Become Volunteer"
-                primaryLink="/contact"
-                secondaryLink="/volunteer"
-            />
+            <DonationCTA page="contact" />
         </>
     );
 }

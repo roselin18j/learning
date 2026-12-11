@@ -21,15 +21,7 @@ export default function Contact() {
             <VolunteerOpportunities />
             <VolunteerForm />
             <VolunteerBenefits />
-            <DonationCTA
-                badge="JOIN OUR MISSION"
-                title="Together We Can Make A Difference"
-                description="Every helping hand creates hope for someone in need."
-                primaryText="Become Volunteer"
-                secondaryText="Donate Now"
-                primaryLink="/volunteer"
-                secondaryLink="/donate"
-            />
+            <DonationCTA page="volunteer" />
         </>
     );
 }

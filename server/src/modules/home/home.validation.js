@@ -326,43 +326,30 @@ export const updateWhyChooseValidation = [
         .withMessage("Stats title is required."),
 
     // Button
-    body("button")
-        .customSanitizer((value) => {
-            if (typeof value === "string") {
-                return JSON.parse(value);
-            }
-            return value;
-        }),
-
-    body("button.text")
-        .trim()
-        .notEmpty()
-        .withMessage("Button text is required.")
-        .isLength({ max: 50 })
-        .withMessage("Button text cannot exceed 50 characters."),
-
-    body("button.link")
-        .trim()
-        .notEmpty()
-        .withMessage("Button link is required."),
-
+  body("button")
+    .optional()
+    .trim()
+    .notEmpty()
+    .withMessage("Button name is required.")
+    .isLength({ max: 50 })
+    .withMessage("Button name cannot exceed 50 characters."),
     // Features
-    body("features")
-        .customSanitizer((value) => {
-            if (typeof value === "string") {
-                return JSON.parse(value);
-            }
-            return value;
-        })
-        .isArray({ min: 1 })
-        .withMessage("At least one feature is required."),
+   body("features")
+    .customSanitizer((value) => {
+        if (typeof value === "string") {
+            return JSON.parse(value);
+        }
+        return value;
+    })
+    .isArray({ min: 1 })
+    .withMessage("At least one feature is required."),
 
-    body("features.*")
-        .trim()
-        .notEmpty()
-        .withMessage("Feature cannot be empty.")
-        .isLength({ max: 150 })
-        .withMessage("Feature cannot exceed 150 characters."),
+body("features.*.title")
+    .trim()
+    .notEmpty()
+    .withMessage("Feature title is required.")
+    .isLength({ max: 150 })
+    .withMessage("Feature title cannot exceed 150 characters."),
 
     body("isActive")
         .optional()

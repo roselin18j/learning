@@ -44,10 +44,10 @@ export const updateHomeEventsSection = (data) =>
   api.put("/home/events", data);
 
 export const getWhyChoose = () =>
-  api.get("/home/whychoose");
+  api.get("/home/why-choose");
 
 export const updateWhyChoose = (formData) =>
-  api.put("/home/whychoose", formData, {
+  api.put("/home/why-choose", formData, {
     headers: {
       "Content-Type": "multipart/form-data",
     },

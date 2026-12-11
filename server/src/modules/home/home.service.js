@@ -323,14 +323,23 @@ async updateWhyChooseSection(data) {
   }
 
   // Features
-  if (data.features !== undefined) {
-    home.whyChoose.features = data.features;
-  }
+if (data.features !== undefined) {
+
+    let features = data.features;
+
+    if (typeof features === "string") {
+        features = JSON.parse(features);
+    }
+
+    home.whyChoose.features = features.map(item => ({
+        title: item.title
+    }));
+}
 
   // Button
-  if (data.button !== undefined) {
-    home.whyChoose.button = data.button;
-  }
+ if (data.button !== undefined) {
+  home.whyChoose.button = data.button;
+}
 
   // Active
   if (data.isActive !== undefined) {

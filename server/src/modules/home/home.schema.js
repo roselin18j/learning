@@ -326,16 +326,10 @@ const whyChooseSchema = new Schema(
         ],
 
         button: {
-            text: {
-                type: String,
-                default: "Learn More",
-            },
-
-            link: {
-                type: String,
-                default: "/about",
-            },
-        },
+  type: String,
+  default: "Learn More",
+  trim: true,
+},
 
         isActive: {
             type: Boolean,

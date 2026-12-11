@@ -111,12 +111,12 @@ router.put(
 );
 
 router.get(
-    "/whychoose",
+    "/why-choose",
     HomeController.getWhyChooseSection
 );
 
 router.put(
-    "/whychoose",
+    "/why-choose",
     upload.single("image"),
     updateWhyChooseValidation,
     validationMiddleware,

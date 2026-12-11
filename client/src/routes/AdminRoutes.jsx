@@ -7,9 +7,10 @@ import Services from "../pages/admin/Home/Services/Services";
 import Service from "../pages/admin/Services/Services";
 import Gallery from "../pages/admin/Gallery/Gallery";
 import WhyChoose from "../pages/admin/Home/Whychoose/Whychoose";
-import Events from "../pages/admin/Home/Events/Events";
-import EventForm from "../pages/admin/Events/EventForm";
+import EventsSection from "../pages/admin/Home/Events/Events";
+import Events from "../pages/admin/Events/Events";
 import Contact from "../pages/admin/Contact/Contact";
+import SharedSections from "../pages/admin/SharedSections/SharedSections";
 
 
 export default function AdminRoutes() {
@@ -25,7 +26,7 @@ export default function AdminRoutes() {
                 <Route path="services" element={<Services />} />
                 <Route
                     path="events"
-                    element={<Events />}
+                    element={<EventsSection />}
                 />
                 <Route
                     path="whychooseus"
@@ -40,13 +41,19 @@ export default function AdminRoutes() {
                 element={<Service />}
             />
 
-             <Route
+            <Route
                 path="events"
                 element={<Events />}
             />
 
             <Route path="contact"
-            element={<Contact />} />
+                element={<Contact />} />
+
+
+            <Route
+                path="shared-sections"
+                element={<SharedSections />}
+            />
         </>
     );
 }

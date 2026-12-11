@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { FaHeart, FaArrowRight } from "react-icons/fa";
 import { getAbout } from "../../../services/home.service";
+import DonationCTA from "../../../common/Section/DonationCTA";
 
 export default function About() {
 
@@ -213,7 +214,7 @@ export default function About() {
                 </div>
 
             </div>
-
+            
         </section>
 
     );

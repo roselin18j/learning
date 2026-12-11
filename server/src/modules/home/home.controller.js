@@ -301,82 +301,90 @@ getWhyChooseSection = asyncHandler(async (req, res) => {
  * Update Why Choose Section
  */
 updateWhyChooseSection = asyncHandler(async (req, res) => {
-    const data = { ...req.body };
+  const data = { ...req.body };
 
-    // Parse JSON fields when using multipart/form-data
-    const parseJsonField = (value, fieldName) => {
-        if (typeof value !== "string") {
-            return value;
-        }
-
-        try {
-            return JSON.parse(value);
-        } catch {
-            throw new ApiError(
-                400,
-                `Invalid JSON format for ${fieldName}.`
-            );
-        }
-    };
-
-    if (data.stats !== undefined) {
-        data.stats = parseJsonField(data.stats, "stats");
+  const parseJsonField = (value, fieldName) => {
+    if (typeof value !== "string") {
+      return value;
     }
 
-    if (data.button !== undefined) {
-        data.button = parseJsonField(data.button, "button");
+    try {
+      return JSON.parse(value);
+    } catch {
+      throw new ApiError(
+        400,
+        `Invalid JSON format for ${fieldName}.`
+      );
     }
+  };
 
-    if (data.features !== undefined) {
-        data.features = parseJsonField(data.features, "features");
-    }
+// Parse JSON fields
+if (data.stats !== undefined) {
+    data.stats = parseJsonField(data.stats, "stats");
+}
 
-    // Convert active status
-    if (data.isActive !== undefined) {
-        data.isActive =
-            data.isActive === true || data.isActive === "true";
-    }
+if (data.features !== undefined) {
+    data.features = parseJsonField(data.features, "features");
 
-    // Get existing data
-    const currentWhyChoose =
-        await HomeService.getWhyChooseSection();
+    console.log("Features from controller:");
+    console.log(data.features);
+}
 
-    // Upload new image
-    if (req.file) {
-        const image = await uploadImage(
-            req.file.path,
-            "ngo/home/whychoose"
-        );
+if (data.button !== undefined) {
+    data.button = String(data.button);
+}
 
-        data.image = {
-            url: image.url,
-            publicId: image.publicId,
-            alt: data.imageAlt || currentWhyChoose?.image?.alt || "",
-        };
-    }
+// Convert boolean
+if (data.isActive !== undefined) {
+    data.isActive =
+        data.isActive === true ||
+        data.isActive === "true";
+}
 
-    // Update database
-    const whyChoose =
-        await HomeService.updateWhyChooseSection(data);
+  // Existing data
+  const currentWhyChoose =
+    await HomeService.getWhyChooseSection();
 
-    // Delete previous image only after database update succeeds
-    if (
-        req.file &&
-        currentWhyChoose?.image?.publicId &&
-        currentWhyChoose.image.publicId !== whyChoose.image?.publicId
-    ) {
-        await cloudinary.uploader.destroy(
-            currentWhyChoose.image.publicId
-        );
-    }
-
-    return res.status(200).json(
-        new ApiResponse(
-            200,
-            "Why Choose section updated successfully.",
-            whyChoose
-        )
+  // Upload image
+  if (req.file) {
+    const image = await uploadImage(
+      req.file.path,
+      "ngo/home/whychoose"
     );
+
+    data.image = {
+      url: image.url,
+      publicId: image.publicId,
+      alt:
+        data.imageAlt ||
+        currentWhyChoose?.image?.alt ||
+        "",
+    };
+  }
+
+  // Update section
+  const whyChoose =
+    await HomeService.updateWhyChooseSection(data);
+
+  // Delete old image
+  if (
+    req.file &&
+    currentWhyChoose?.image?.publicId &&
+    currentWhyChoose.image.publicId !==
+      whyChoose.image?.publicId
+  ) {
+    await cloudinary.uploader.destroy(
+      currentWhyChoose.image.publicId
+    );
+  }
+
+  return res.status(200).json(
+    new ApiResponse(
+      200,
+      "Why Choose section updated successfully.",
+      whyChoose
+    )
+  );
 });
 
 

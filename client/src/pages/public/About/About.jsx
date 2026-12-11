@@ -5,6 +5,7 @@ import MissionVision from "./MissionVision";
 import Journey from "./Journey";
 import OurTeam from "./OurTeam";
 import CoreValue from "./CoreValue";
+import DonationCTA from "../../../common/Section/DonationCTA";
 
 export default function About() {
 
@@ -19,6 +20,7 @@ export default function About() {
             <Journey/>
             <OurTeam/>
             <CoreValue/>
+            <DonationCTA page="about"/>
         </>
     );
 }
