@@ -258,10 +258,17 @@ const eventsSectionSchema = new Schema(
       trim: true,
     },
 
+
+    totalShow: {
+      type: Number,
+      default: 3,
+    },
+
     isActive: {
       type: Boolean,
       default: true,
     },
+    
   },
   { _id: false }
 );
@@ -356,61 +363,34 @@ const counterSchema = new Schema(
   { _id: false }
 );
 
-const impactSchema = new Schema(
-  {
-    title: String,
-
-    counters: [counterSchema],
-
-    isActive: {
-      type: Boolean,
-      default: true,
-    },
-  },
-  { _id: false }
-);
-
-/* ---------------- Events ---------------- */
-
-const eventsSchema = new Schema(
-  {
-    title: String,
-
-    subtitle: String,
-
-    totalShow: {
-      type: Number,
-      default: 3,
-    },
-
-    buttonText: String,
-
-    buttonLink: String,
-
-    isActive: {
-      type: Boolean,
-      default: true,
-    },
-  },
-  { _id: false }
-);
 
 /* ---------------- Gallery ---------------- */
 
-const gallerySchema = new Schema(
+const gallerySchemaSection = new Schema(
   {
-    title: String,
+     badge: {
+      type: String,
+      default: "Our Gallery",
+      trim: true,
+      required: true,
+    },
 
-    subtitle: String,
+    title: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+
+    description: {
+      type: String,
+      required: true,
+      trim: true,
+    },
 
     totalShow: {
       type: Number,
       default: 8,
     },
-
-    buttonText: String,
-
-    buttonLink: String,
 
     isActive: {
       type: Boolean,
@@ -474,15 +454,11 @@ const homeSchema = new Schema(
 
     whyChoose: whyChooseSchema,
 
-    impact: impactSchema,
+    events: eventsSectionSchema,
 
-    events: eventsSchema,
-
-    gallery: gallerySchema,
+    gallery: gallerySchemaSection,
 
     transparency: transparencySchema,
-
-    donation: donationSchema,
 
     seo: seoSchema,
   },
@@ -499,4 +475,5 @@ export {
   serviceSchema,
   whyChooseSchema,
   eventsSectionSchema,
+  gallerySchemaSection,
 };

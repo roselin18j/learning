@@ -253,8 +253,6 @@ async updateServiceSection(data) {
 async getEventsSection() {
   const home = await this.findHome();
 
-  console.log("Events Section:", home.eventsSection);
-
   return home.eventsSection;
 }
 
@@ -284,6 +282,37 @@ async updateEventsSection(data) {
   return updatedEvents;
 }
 
+// gallery section
+
+async getGallerySection() {
+  const home = await this.findHome();
+
+  return home.gallerySchema;
+}
+
+async updateGallerySection(data) {
+  const home = await this.findHome();
+
+  const updatedGallery= {
+    badge: data.badge ?? home.gallerySchema?.badge,
+    title: data.title ?? home.gallerySchema?.title,
+    description: data.description ?? home.gallerySchema?.description,
+    isActive: data.isActive ?? home.gallerySchema?.isActive ?? true,
+};
+
+  await Home.updateOne(
+    { _id: home._id },
+    {
+      $set: {
+        gallerySchema: updatedGallery,
+      },
+    },
+    { runValidators: true }
+  );
+
+  return updatedGallery;
+}
+// galery sec end
 
   /**
  * Get Why Choose Section

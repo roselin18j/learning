@@ -5,6 +5,7 @@ import {
   serviceSchema,
   whyChooseSchema,
   eventsSectionSchema,
+  gallerySchemaSection,
 } from "./home.schema.js";
 
 const { Schema, model } = mongoose;
@@ -33,6 +34,11 @@ const homeSchema = new Schema(
 
     eventsSection : {
       type:eventsSectionSchema,
+      default: () => ({}),
+    },
+
+    gallerySchema : {
+          type:gallerySchemaSection,
       default: () => ({}),
     }
   },

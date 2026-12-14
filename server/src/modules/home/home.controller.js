@@ -281,6 +281,38 @@ updateEventsSection = asyncHandler(async (req, res) => {
 
 
 
+// gallery section
+
+getGallerySection = asyncHandler(async (req, res) => {
+  const service = await HomeService.getGallerySection();
+
+  return res.status(200).json(
+    new ApiResponse(
+      200,
+      "Gallery fetched successfully.",
+      service
+    )
+  );
+});
+
+updateGallerySection = asyncHandler(async (req, res) => {
+  const data = {
+    ...req.body,
+  };
+
+  const services = await HomeService.updateGallerySection(data);
+
+  return res.status(200).json(
+    new ApiResponse(
+      200,
+      "Gallery updated successfully.",
+      services
+    )
+  );
+});
+
+
+
 /**
  * Get Why Choose Section
  */

@@ -196,8 +196,6 @@ export const updateHeroSettingsValidation = [
    Update About Section
 ========================================================================== */
 
-
-
 export const updateAboutSectionValidation = [
 
   body("badge")

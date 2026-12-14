@@ -123,4 +123,16 @@ router.put(
     HomeController.updateWhyChooseSection
 );
 
+router.get(
+  "/gallery",
+  HomeController.getGallerySection
+);
+
+router.put(
+  "/gallery",
+  updateServicesValidation,
+  validationMiddleware,
+  HomeController.updateGallerySection
+);
+
 export default router;

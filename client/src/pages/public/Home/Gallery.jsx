@@ -6,12 +6,13 @@ import {
 } from "react-icons/fa";
 import GalleryModal from "../../../common/Modal/GalleryModal";
 import GalleryService from "../../../services/gallery.service";
+import { getHomeGallerySection } from "../../../services/home.service";
 
 export default function Gallery() {
 
     const [gallery, setGallery] = useState([]);
     const [loading, setLoading] = useState(true);
-
+    const [heading, setHeading] = useState({});
     const [isOpen, setIsOpen] = useState(false);
     const [currentIndex, setCurrentIndex] = useState(0);
 
@@ -23,10 +24,13 @@ export default function Gallery() {
 
         try {
 
-            const [imagesRes, videosRes] = await Promise.all([
+            const [imagesRes, videosRes, headingRes] = await Promise.all([
                 GalleryService.getImages(),
                 GalleryService.getVideos(),
+                getHomeGallerySection(),
             ]);
+
+            setHeading(headingRes?.data?.data || {});
 
             const homepageImages = imagesRes.data.data
                 .filter(
@@ -105,13 +109,23 @@ export default function Gallery() {
 
                     <div className="text-center max-w-3xl mx-auto">
 
-                        <span className="rounded-full bg-maroon px-5 py-2 text-sm font-semibold text-white">
-                            OUR GALLERY
-                        </span>
+                        {heading.badge && (
+                            <span className="rounded-full bg-maroon px-5 py-2 text-sm font-semibold text-white">
+                                {heading.badge}
+                            </span>
+                        )}
 
-                        <h2 className="mt-6 text-5xl font-heading font-bold text-black">
-                            Moments That Inspire Hope
-                        </h2>
+                        {heading.title && (
+                            <h2 className="mt-6 text-5xl font-heading font-bold text-black">
+                                {heading.title}
+                            </h2>
+                        )}
+
+                        {heading.description && (
+                            <p className="mt-6 text-lg leading-8 text-gray-600">
+                                {heading.description}
+                            </p>
+                        )}
 
                     </div>
 

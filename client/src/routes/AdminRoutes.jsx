@@ -5,6 +5,7 @@ import Hero from "../pages/admin/Home/Hero/Hero";
 import About from "../pages/admin/Home/About/About";
 import Services from "../pages/admin/Home/Services/Services";
 import Service from "../pages/admin/Services/Services";
+import GallerySection from "../pages/admin/Home/Gallery/Gallery";
 import Gallery from "../pages/admin/Gallery/Gallery";
 import WhyChoose from "../pages/admin/Home/Whychoose/Whychoose";
 import EventsSection from "../pages/admin/Home/Events/Events";
@@ -31,6 +32,10 @@ export default function AdminRoutes() {
                 <Route
                     path="whychooseus"
                     element={<WhyChoose />}
+                />
+                <Route
+                    path="gallery"
+                    element={<GallerySection />}
                 />
             </Route>
 

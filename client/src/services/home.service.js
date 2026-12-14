@@ -52,3 +52,9 @@ export const updateWhyChoose = (formData) =>
       "Content-Type": "multipart/form-data",
     },
   });
+
+  export const getHomeGallerySection = () =>
+  api.get("/home/gallery");
+
+export const updateHomeGallerySection = (data) =>
+  api.put("/home/gallery", data);
